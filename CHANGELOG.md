@@ -35,3 +35,9 @@
 - Branched `routing_presetslrdev` from `routing`.
 - Installed project dependencies and added `react-router`.
 - Recorded initial architectural decisions.
+
+## Session 2 — 2026-12-16: API client & core SPA routing
+
+- Added typed Rick & Morty API client (`src/api/rickAndMorty.ts`) with `AbortSignal` support and graceful handling of HTTP 404 empty search responses.
+- Configured React Router data mode (`src/router.tsx`) with a shared `Layout` component rendering child routes through `<Outlet />`.
+- Implemented root redirect `/` → `/characters?page=1`, `AboutPage` with author info and RS School link, and `NotFoundPage` for unknown routes.
