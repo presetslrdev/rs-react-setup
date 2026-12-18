@@ -41,3 +41,9 @@
 - Added typed Rick & Morty API client (`src/api/rickAndMorty.ts`) with `AbortSignal` support and graceful handling of HTTP 404 empty search responses.
 - Configured React Router data mode (`src/router.tsx`) with a shared `Layout` component rendering child routes through `<Outlet />`.
 - Implemented root redirect `/` → `/characters?page=1`, `AboutPage` with author info and RS School link, and `NotFoundPage` for unknown routes.
+
+## Session 3 — 2026-12-17–18: URL-synced catalog pagination & search
+
+- Built `useCatalogSearchParams` to keep `page` (always explicit, defaulting to `1`) and `search` synchronized with the URL.
+- Implemented `useCharacters` with `AbortController` and derived loading state (avoiding synchronous `setState` in effects).
+- Added `CharacterCard`, condensed `Pagination` (visible only after data loads), and `SearchBar` (resets pagination to page 1 on submit/clear and stays in sync on browser Back/Forward via `key={search}`).

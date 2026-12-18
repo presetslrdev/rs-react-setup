@@ -1,6 +1,7 @@
 import { Outlet, useParams } from 'react-router';
 import { CharacterCard } from '../../components/CharacterCard/CharacterCard.tsx';
 import { Pagination } from '../../components/Pagination/Pagination.tsx';
+import { SearchBar } from '../../components/SearchBar/SearchBar.tsx';
 import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams.ts';
 import { useCharacters } from '../../hooks/useCharacters.ts';
 import type { Character } from '../../types/character.ts';
@@ -71,7 +72,7 @@ function CatalogList({
 
 export function CharactersPage() {
   const { id: selectedId } = useParams();
-  const { page, search, queryString, setPage } = useCatalogSearchParams();
+  const { page, search, queryString, setPage, setSearch } = useCatalogSearchParams();
   const { characters, totalPages, totalCount, isLoading, error, retry } = useCharacters(
     page,
     search,
@@ -90,6 +91,7 @@ export function CharactersPage() {
               : `${totalCount} character${totalCount === 1 ? '' : 's'} found`}
           </p>
         </div>
+        <SearchBar key={search} initialQuery={search} onSearch={setSearch} />
       </header>
 
       <CatalogList
