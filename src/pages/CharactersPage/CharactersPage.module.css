@@ -24,6 +24,27 @@
   font-size: 0.95rem;
 }
 
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.workspaceSplit {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+@media (max-width: 960px) {
+  .workspaceSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.listColumn {
+  min-width: 0;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));

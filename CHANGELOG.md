@@ -47,3 +47,9 @@
 - Built `useCatalogSearchParams` to keep `page` (always explicit, defaulting to `1`) and `search` synchronized with the URL.
 - Implemented `useCharacters` with `AbortController` and derived loading state (avoiding synchronous `setState` in effects).
 - Added `CharacterCard`, condensed `Pagination` (visible only after data loads), and `SearchBar` (resets pagination to page 1 on submit/clear and stays in sync on browser Back/Forward via `key={search}`).
+
+## Session 4 — 2026-12-19: Master-detail view via nested Outlet
+
+- Added nested child route `/characters/:id` rendered through `<Outlet />` beside the character grid in a responsive split layout.
+- Implemented `useCharacterDetails` with `AbortController` and derived loading state.
+- Added `CharacterDetailPage` with loading indicator, error retry, character metadata, and a Close button that navigates back to `/characters` while preserving `page` and `search` query params.

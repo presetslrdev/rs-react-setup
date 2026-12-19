@@ -94,19 +94,24 @@ export function CharactersPage() {
         <SearchBar key={search} initialQuery={search} onSearch={setSearch} />
       </header>
 
-      <CatalogList
-        characters={characters}
-        page={page}
-        totalPages={totalPages}
-        queryString={queryString}
-        selectedId={selectedId}
-        isLoading={isLoading}
-        error={error}
-        onPageChange={setPage}
-        onRetry={retry}
-      />
-
-      <Outlet />
+      <div
+        className={selectedId ? `${styles.workspace} ${styles.workspaceSplit}` : styles.workspace}
+      >
+        <div className={styles.listColumn}>
+          <CatalogList
+            characters={characters}
+            page={page}
+            totalPages={totalPages}
+            queryString={queryString}
+            selectedId={selectedId}
+            isLoading={isLoading}
+            error={error}
+            onPageChange={setPage}
+            onRetry={retry}
+          />
+        </div>
+        <Outlet />
+      </div>
     </section>
   );
 }
