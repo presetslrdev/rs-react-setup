@@ -53,3 +53,8 @@
 - Added nested child route `/characters/:id` rendered through `<Outlet />` beside the character grid in a responsive split layout.
 - Implemented `useCharacterDetails` with `AbortController` and derived loading state.
 - Added `CharacterDetailPage` with loading indicator, error retry, character metadata, and a Close button that navigates back to `/characters` while preserving `page` and `search` query params.
+
+## Session 5 — 2026-12-20: Unit tests & Playwright E2E suite
+
+- Added Vitest + React Testing Library suites covering API client, Pagination edge cases, URL-synced pagination/search, master-detail `Outlet` open/close, About page, 404 route, and error retry flows (>95% statement coverage).
+- Replaced the smoke test with Playwright E2E specs (`e2e/catalog.spec.ts`) backed by `CatalogPage` Page Object helpers (`e2e/pages/catalog.page.ts`) and deterministic API route mocking (`e2e/fixtures/mockApi.ts`).
