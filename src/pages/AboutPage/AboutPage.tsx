@@ -17,7 +17,7 @@ export function AboutPage() {
       <article className={styles.card}>
         <h2 className={styles.cardTitle}>Author</h2>
         <p className={styles.lead}>
-          Built by <strong>Denis Esis</strong> (
+          Built by <strong>presetslr</strong> (
           <a href="https://github.com/presetslrdev" target="_blank" rel="noreferrer">
             @presetslrdev
           </a>

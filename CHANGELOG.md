@@ -58,3 +58,8 @@
 
 - Added Vitest + React Testing Library suites covering API client, Pagination edge cases, URL-synced pagination/search, master-detail `Outlet` open/close, About page, 404 route, and error retry flows (>95% statement coverage).
 - Replaced the smoke test with Playwright E2E specs (`e2e/catalog.spec.ts`) backed by `CatalogPage` Page Object helpers (`e2e/pages/catalog.page.ts`) and deterministic API route mocking (`e2e/fixtures/mockApi.ts`).
+
+## Session 6 — 2026-12-21: SPA deployment fallback & final verification
+
+- Added `public/_redirects` (Netlify / Cloudflare Pages) and `vercel.json` (Vercel) so direct navigation and reloads on nested routes (`/characters/:id`, `/about`, unknown 404 routes) fall back to `index.html`.
+- Verified `pnpm verify:harness`, `pnpm lint` (0 warnings, 0 errors), `pnpm format`, `pnpm coverage` (>95% statements/lines, >86% branches), `pnpm build`, and Playwright E2E suite against the production preview server.
